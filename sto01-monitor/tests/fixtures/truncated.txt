@@ -1,0 +1,35 @@
+==== boottime ====
+{ sec = 1795000000, usec = 412331 } Wed Nov 18 11:06:40 2026
+==== date ====
+1795766400
+==== tw_units ====
+
+Unit  UnitType  Status         %RCmpl  %V/I/M  Stripe  Size(GB)  Cache  AVrfy
+------------------------------------------------------------------------------
+u0    RAID-5    OK             -       -       256K    40978.1   RiW    ON
+u1    RAID-5    OK             -       -       256K    89406.9   RiW    ON
+u3    SPARE     OK             -       -       -       11175.8   -      OFF
+u4    SPARE     OK             -       -       -       3725.28   -      OFF
+
+VPort Status         Unit Size      Type  Phy Encl-Slot    Model
+------------------------------------------------------------------------------
+p28   OK             u1   10.91 TB  SATA  -   /c0/e0/slt0  WDC WD121KRYZ-01W0RB0
+p30   OK             u0   3.63 TB   SATA  -   /c0/e0/slt2  WDC WD4000FYYZ-01UL1B
+p39   OK             u3   10.91 TB  SATA  -   /c0/e0/slt11 WDC WD121KRYZ-01W0RB0
+
+==== tw_alarms ====
+c0   [Wed Nov 25 2026 03:12:51]  INFO      Verify completed: unit=0
+c0   [Thu Nov 26 2026 10:01:39]  INFO      Rebuild completed: unit=1
+==== tw_bbu ====
+Error: (CLI:055) Battery back-up unit not present.
+==== zpool_list ====
+data          36.2T  22.1T  14.1T  61%  ONLINE
+data2         81.4T  58.6T  22.8T  72%  ONLINE
+freenas-boot  14.2G  2.31G  11.9G  16%  ONLINE
+==== zpool_status ====
+  pool: data
+ state: ONLINE
+  scan: scrub repaired 0 in 5 days 03:12:44 with 0 errors on Sun Nov 15 08:12:49 2026
+config:
+
+        NAME                                            STATE     READ WRITE CKSUM

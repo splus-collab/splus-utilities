@@ -1,0 +1,35 @@
+# Copy to ~/.config/sto01-monitor.conf and edit. chmod 600: it holds the bot token.
+# Shell syntax (KEY=value lines, read by sto01_monitor.sh with "."): quote values
+# that contain spaces.
+
+# address of the FreeNAS host (IP or name)
+STO01_HOST=sto01.example.org
+STO01_USER=root
+STO01_KEY=~/.ssh/sto01_monitor
+# seconds allowed for one ssh run (a full run queries every disk)
+SSH_TIMEOUT=300
+
+# alert when a pool is at or above this percentage full
+POOL_CAP_WARN=85
+# consecutive failed runs before "unreachable" is alerted
+UNREACHABLE_AFTER=2
+# the first run on a new day at or after this local hour sends the daily summary
+SUMMARY_HOUR=8
+
+# Telegram: create a bot with @BotFather, send it a message, then read the
+# chat id from https://api.telegram.org/bot<token>/getUpdates
+# Enabled when both variables are non-empty.
+TELEGRAM_BOT_TOKEN=123456789:REPLACE_WITH_BOT_TOKEN
+TELEGRAM_CHAT_ID=123456789
+
+# E-mail through an SMTP relay (curl smtp://, no authentication).
+# Not enabled yet: uncomment and fill in once the relay is ready.
+# Enabled when SMTP_HOST, MAIL_FROM and MAIL_TO are non-empty.
+#SMTP_HOST=smtp-relay.example.org
+#SMTP_PORT=25
+#MAIL_FROM=sto01-monitor@example.org
+# space-separated recipients
+#MAIL_TO="admin1@example.org admin2@example.org"
+
+# state: a directory of small text files (and the lock file)
+STATE_DIR=~/.local/state/sto01-monitor

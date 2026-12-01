@@ -1,0 +1,80 @@
+==== boottime ====
+{ sec = 1795000000, usec = 412331 } Wed Nov 18 11:06:40 2026
+==== date ====
+1795766400
+==== tw_units ====
+
+Unit  UnitType  Status         %RCmpl  %V/I/M  Stripe  Size(GB)  Cache  AVrfy
+------------------------------------------------------------------------------
+u0    RAID-5    OK             -       -       256K    40978.1   RiW    ON
+u1    RAID-5    OK             -       -       256K    89406.9   RiW    ON
+u3    SPARE     OK             -       -       -       11175.8   -      OFF
+u4    SPARE     OK             -       -       -       3725.28   -      OFF
+
+VPort Status         Unit Size      Type  Phy Encl-Slot    Model
+------------------------------------------------------------------------------
+p28   OK             u1   10.91 TB  SATA  -   /c0/e0/slt0  WDC WD121KRYZ-01W0RB0
+p30   OK             u0   3.63 TB   SATA  -   /c0/e0/slt2  WDC WD4000FYYZ-01UL1B
+p39   OK             u3   10.91 TB  SATA  -   /c0/e0/slt11 WDC WD121KRYZ-01W0RB0
+
+==== tw_alarms ====
+c0   [Wed Nov 25 2026 03:12:51]  INFO      Verify completed: unit=0
+c0   [Thu Nov 26 2026 10:01:39]  INFO      Rebuild completed: unit=1
+==== tw_bbu ====
+Error: (CLI:055) Battery back-up unit not present.
+==== zpool_list ====
+data          36.2T  22.1T  14.1T  61%  ONLINE
+data2         81.4T  70.8T  10.6T  87%  ONLINE
+freenas-boot  14.2G  2.31G  11.9G  16%  ONLINE
+==== zpool_status ====
+  pool: data
+ state: ONLINE
+status: One or more devices has experienced an error resulting in data
+        corruption.  Applications may be affected.
+action: Restore the file in question if possible.  Otherwise restore the
+        entire pool from backup.
+   see: http://illumos.org/msg/ZFS-8000-8A
+  scan: scrub in progress since Fri Nov 27 01:00:03 2026
+        8.41T scanned at 1.02G/s, 6.10T issued at 760M/s, 22.1T total
+        0 repaired, 27.60% done, 0 days 06:12:09 to go
+config:
+
+        NAME                                            STATE     READ WRITE CKSUM
+        data                                            ONLINE       0     0     0
+          gptid/3f4c1e0a-2b6e-11e8-9d0c-0025901a2b3c    ONLINE       0     0     3
+
+errors: Permanent errors have been detected in the following files:
+
+        /mnt/data/projects/old/field_0412.fits
+        /mnt/data/projects/old/field_0413.fits
+
+  pool: data2
+ state: ONLINE
+  scan: scrub repaired 0 in 7 days 11:40:02 with 0 errors on Sat Nov  7 19:02:11 2026
+config:
+
+        NAME                                            STATE     READ WRITE CKSUM
+        data2                                           ONLINE       0     0     0
+          gptid/9a1d77c4-2b6e-11e8-9d0c-0025901a2b3c    ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: freenas-boot
+ state: ONLINE
+  scan: scrub repaired 0 in 0 days 00:03:51 with 0 errors on Tue Nov 24 03:48:52 2026
+config:
+
+        NAME          STATE     READ WRITE CKSUM
+        freenas-boot  ONLINE       0     0     0
+          mirror-0    ONLINE       0     0     0
+            da2p2     ONLINE       0     0     0
+            da3p2     ONLINE       0     0     0
+
+errors: No known data errors
+==== zpool_status_x ====
+  pool: data
+ state: ONLINE
+status: One or more devices has experienced an error resulting in data
+        corruption.  Applications may be affected.
+errors: 2 data errors, use '-v' for a list
+==== end ====
